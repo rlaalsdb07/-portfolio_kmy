@@ -162,7 +162,7 @@
         </div>
 
         <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">상세 설명 및 주요 기능</h4>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">상세 설명 및 프로젝트 회고</h4>
           <div id="detail-description" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line bg-slate-50 dark:bg-slate-950/60 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800"></div>
         </div>
 
@@ -249,7 +249,7 @@
 
         <div>
           <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">상세 설명 (클릭 시 모달에 표시) *</label>
-          <textarea id="input-description" rows="4" required placeholder="개발 배경, 주요 기능, 트러블슈팅 경험 등을 자유롭게 작성하세요." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <textarea id="input-description" rows="6" required placeholder="프로젝트 소개, 실행 방법, 핵심 담당 코드/알고리즘, 느낀 점 등을 작성하세요." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -259,7 +259,7 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">개발 기간</label>
-            <input id="input-date" type="text" placeholder="예: 2026.10 - 2026.11" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="input-date" type="text" placeholder="예: 2026.10 - 2026.12" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
         </div>
 
@@ -271,7 +271,7 @@
         <div class="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/50 space-y-3">
           <p class="text-xs font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
             <i class="fa-solid fa-download"></i>
-            <span>프로그램 다운로드 설정 (GitHub Releases 링크 또는 구글 드라이브/직접 파일 경로)</span>
+            <span>프로그램 다운로드 설정 (GitHub Releases 링크 또는 직접 파일 경로)</span>
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="sm:col-span-2">
@@ -364,12 +364,29 @@
       projects: [
         {
           id: 'proj-1',
-          title: 'K-Refrigerator',
+          title: 'K-Refrigerator (K-식과장)',
           category: 'AI / 자동화',
-          date: '2026.10 - 2026.11',
-          summary: '영수증 인식 기반 냉장고 식재료 유통기한 관리 대시보드 및 텔레그램/디스코드 알림 봇',
-          description: '• 마트 영수증 데이터를 파싱하여 보유 식재료와 유통기한을 자동으로 등록합니다.\n• 유통기한 임박 품목을 텔레그램 및 디스코드 봇으로 실시간 푸시 알림 전송합니다.\n• 만료된 식재료 아카이빙 기능과 현재 냉장고 속 재료 기반 AI 한식 레시피 추천 기능을 제공합니다.',
-          tags: ['Python', 'Web Dashboard', 'Telegram Bot', 'Discord API', 'AI'],
+          date: '2026.10 - 2026.12',
+          summary: '영수증 인식 기반 냉장고 식재료 유통기한 관리 웹 대시보드 및 텔레그램 알림·AI 레시피 추천 서비스',
+          description: `📌 1. 프로젝트 소개 (발표 요약)
+• 가정 내 방치되어 버려지는 식재료 문제를 해결하기 위해 기획한 AI 기반 스마트 냉장고 관리 시스템입니다.
+• 마트 영수증 텍스트/이미지 데이터를 파싱하여 식재료 품목과 유통기한을 자동 등록하고, 웹 대시보드에서 직관적으로 재고를 파악할 수 있습니다.
+• 유통기한 임박 식재료에 대한 자동 푸시 알림과 보유 재료 조합 기반 AI 맞춤형 레시피 추천 기능을 제공합니다.
+
+▶️ 2. 프로그램 실행 방법
+1) 저장소 클론: git clone https://github.com/rlaalsdb07/k_refrigerator.git
+2) 패키지 설치: pip install -r requirements.txt
+3) 환경 변수 설정: .env 파일에 TELEGRAM_BOT_TOKEN, CHAT_ID 및 AI API 키 입력
+4) 프로그램 실행: python main.py 실행 후 웹 대시보드(index.html) 접속
+
+⚙️ 3. 핵심 담당 부분 (코드 및 알고리즘 설명)
+• [영수증 데이터 파싱 및 유통기한 매칭 알고리즘] 비정형 영수증 품목명에서 불필요한 수량·단위 노이즈를 정규표현식으로 제거하고, 식재료 카테고리별 기본 권장 소비기한 테이블과 매핑해 만료일을 자동 산출했습니다.
+• [D-Day 기반 상태 분류 및 GitHub Actions 자동 스케줄러] 매일 정해진 시각에 전체 재고의 잔여 일수(D-Day)를 계산하여 '안전 / 임박(D-3 이내) / 만료' 상태로 자동 분류하고, 임박 품목 발생 시 텔레그램 봇 API로 요약 리포트를 자동 발송하는 CI/CD 워크플로우를 구축했습니다.
+
+💡 4. 느낀 점 및 향후 수정할 부분
+• 느낀 점: 4인 팀의 팀장으로서 기능 명세부터 GitHub 브랜치 전략, 자동화 워크플로우까지 총괄하며 실제 사용자 시나리오를 고려한 예외 처리와 데이터 파이프라인 설계의 중요성을 체감했습니다.
+• 향후 개선 계획: 영수증 인쇄 상태가 흐릴 때의 OCR 오인식률을 줄이기 위한 이미지 전처리(이진화·기울기 보정) 고도화와 다중 사용자(가족 구성원) 계정 연동 기능을 추가할 예정입니다.`,
+          tags: ['Python', 'Web Dashboard', 'Telegram Bot', 'GitHub Actions', 'AI'],
           githubUrl: 'https://github.com/rlaalsdb07/k_refrigerator',
           downloadUrl: 'https://github.com/rlaalsdb07/k_refrigerator/archive/refs/heads/main.zip',
           downloadLabel: '소스 압축파일 다운로드 (.zip)'
@@ -401,7 +418,7 @@
       ]
     };
 
-    const STORAGE_KEY = 'kmy_portfolio_data_v1';
+    const STORAGE_KEY = 'kmy_portfolio_data_v2';
     let appData = loadData();
     let isAdmin = false;
     let currentCategory = '전체';
@@ -662,161 +679,4 @@
         document.getElementById('input-date').value = proj.date || '';
         document.getElementById('input-github').value = proj.githubUrl || '';
         document.getElementById('input-download-url').value = proj.downloadUrl || '';
-        document.getElementById('input-download-label').value = proj.downloadLabel || '';
-      } else {
-        formTitle.textContent = '새 포트폴리오 추가';
-        document.getElementById('input-title').value = '';
-        document.getElementById('input-category').value = '';
-        document.getElementById('input-summary').value = '';
-        document.getElementById('input-description').value = '';
-        document.getElementById('input-tags').value = '';
-        document.getElementById('input-date').value = '';
-        document.getElementById('input-github').value = '';
-        document.getElementById('input-download-url').value = '';
-        document.getElementById('input-download-label').value = '';
-      }
-
-      document.getElementById('project-form-modal').classList.remove('hidden');
-    }
-
-    function saveProject(e) {
-      e.preventDefault();
-      if (!isAdmin) return;
-
-      const id = document.getElementById('edit-project-id').value;
-      const newProj = {
-        id: id || 'proj-' + Date.now(),
-        title: document.getElementById('input-title').value.trim(),
-        category: document.getElementById('input-category').value.trim(),
-        summary: document.getElementById('input-summary').value.trim(),
-        description: document.getElementById('input-description').value.trim(),
-        tags: document.getElementById('input-tags').value.split(',').map(s => s.trim()).filter(Boolean),
-        date: document.getElementById('input-date').value.trim(),
-        githubUrl: document.getElementById('input-github').value.trim(),
-        downloadUrl: document.getElementById('input-download-url').value.trim(),
-        downloadLabel: document.getElementById('input-download-label').value.trim() || '프로그램 다운로드'
-      };
-
-      if (id) {
-        const idx = appData.projects.findIndex(p => p.id === id);
-        if (idx !== -1) appData.projects[idx] = newProj;
-      } else {
-        appData.projects.unshift(newProj);
-      }
-
-      saveData();
-      closeModal('project-form-modal');
-    }
-
-    function deleteProject(id) {
-      if (!isAdmin) return;
-      if (confirm('정말 이 포트폴리오를 삭제하시겠습니까?')) {
-        appData.projects = appData.projects.filter(p => p.id !== id);
-        saveData();
-        closeModal('detail-modal');
-      }
-    }
-
-    // 프로필 수정
-    function openProfileEditModal() {
-      if (!isAdmin) return;
-      const p = appData.profile;
-      document.getElementById('edit-profile-name').value = p.name;
-      document.getElementById('edit-profile-role').value = p.role;
-      document.getElementById('edit-profile-bio').value = p.bio;
-      document.getElementById('edit-profile-skills').value = (p.skills || []).join(', ');
-      document.getElementById('edit-profile-github').value = p.github || '';
-      document.getElementById('edit-profile-email').value = p.email || '';
-      document.getElementById('profile-modal').classList.remove('hidden');
-    }
-
-    function saveProfile(e) {
-      e.preventDefault();
-      if (!isAdmin) return;
-      appData.profile = {
-        name: document.getElementById('edit-profile-name').value.trim(),
-        role: document.getElementById('edit-profile-role').value.trim(),
-        bio: document.getElementById('edit-profile-bio').value.trim(),
-        skills: document.getElementById('edit-profile-skills').value.split(',').map(s => s.trim()).filter(Boolean),
-        github: document.getElementById('edit-profile-github').value.trim(),
-        email: document.getElementById('edit-profile-email').value.trim()
-      };
-      saveData();
-      closeModal('profile-modal');
-    }
-
-    // PIN 변경
-    function openPinChangeModal() {
-      if (!isAdmin) return;
-      document.getElementById('new-pin-input').value = '';
-      document.getElementById('pin-modal').classList.remove('hidden');
-    }
-
-    function changePin(e) {
-      e.preventDefault();
-      if (!isAdmin) return;
-      const newPin = document.getElementById('new-pin-input').value.trim();
-      if (newPin.length >= 4) {
-        appData.pin = newPin;
-        saveData();
-        closeModal('pin-modal');
-        alert('관리자 비밀번호가 변경되었습니다.');
-      }
-    }
-
-    // 데이터 백업 및 복원
-    function exportData() {
-      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `portfolio_backup_${new Date().toISOString().slice(0,10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function importData(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (parsed.profile && Array.isArray(parsed.projects)) {
-            appData = parsed;
-            saveData();
-            alert('데이터가 성공적으로 복원되었습니다.');
-          } else {
-            alert('올바른 포트폴리오 백업 파일이 아닙니다.');
-          }
-        } catch {
-          alert('파일을 읽는 중 오류가 발생했습니다.');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    // 공통 유틸
-    function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
-    }
-
-    function closeModalOnBackdrop(e, id) {
-      if (e.target.id === id) closeModal(id);
-    }
-
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    // 초기 실행
-    renderAll();
-  </script>
-</body>
-</html>
+        document.getElementById('input-download-label').value = proj.downloadLabel
